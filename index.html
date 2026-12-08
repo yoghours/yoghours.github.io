@@ -78,6 +78,11 @@
   .bigtotal span { font-size: 12px; color: #8c7563; margin-top: 6px; padding: 0 18px; text-align: center; line-height: 1.3; }
   .logtitle { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: #8a3b4a;
               margin: 22px 0 8px; text-align: left; }
+  .logtitle { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  .chev { width: 8px; height: 8px; border-right: 2px solid #b5495f; border-bottom: 2px solid #b5495f;
+          transform: rotate(-45deg); transition: transform .2s ease; margin-left: 2px; }
+  #logWrap.open .chev { transform: rotate(45deg); }
+  #logWrap:not(.open) .daylog { display: none; }
   .daylog { max-height: 260px; overflow-y: auto; border: 1px solid #f1e2c4; border-radius: 14px; background: #fffdf9; }
   .row { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 15px; border-bottom: 1px solid #f6ead6; }
   .row:last-child { border-bottom: 0; }
@@ -105,11 +110,11 @@
     <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
       <defs>
         <radialGradient id="sky" cx="50%" cy="14%" r="95%">
-          <stop offset="0%"  stop-color="#fffbe8"/>
-          <stop offset="14%" stop-color="#ffe08a"/>
-          <stop offset="40%" stop-color="#f9b046"/>
-          <stop offset="72%" stop-color="#ee7e3a"/>
-          <stop offset="100%" stop-color="#dc5b3a"/>
+          <stop offset="0%"  stop-color="#fffdf6"/>
+          <stop offset="18%" stop-color="#fff3d6"/>
+          <stop offset="48%" stop-color="#fde3c2"/>
+          <stop offset="78%" stop-color="#f9d3bd"/>
+          <stop offset="100%" stop-color="#f4c6bb"/>
         </radialGradient>
         <radialGradient id="star" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#ffffff"/>
@@ -118,7 +123,7 @@
         </radialGradient>
         <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
-          <stop offset="100%" stop-color="#ffd6e4" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#ffe3ec" stop-opacity=".35"/>
         </linearGradient>
         <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
         <filter id="halo" x="-50%" y="-50%" width="200%" height="200%">
@@ -129,7 +134,7 @@
       </defs>
       <rect width="400" height="240" fill="url(#sky)"/>
       <g id="rays" class="rays"></g>
-      <g fill="#fff8dc" opacity=".8">
+      <g fill="#ffffff" opacity=".7">
         <circle cx="70" cy="60" r="1.4"/><circle cx="330" cy="48" r="1.2"/><circle cx="300" cy="150" r="1.5"/>
         <circle cx="96" cy="170" r="1.2"/><circle cx="352" cy="110" r="1"/><circle cx="40" cy="120" r="1"/>
       </g>
@@ -137,11 +142,11 @@
       <path d="M199.2 34 L200.8 34 L203 146 L197 146 Z" fill="#ffffff" opacity=".9"/>
       <circle class="pulse" cx="200" cy="34" r="22" fill="url(#star)"/>
       <circle cx="200" cy="34" r="3.2" fill="#ffffff"/>
-      <g fill="#b3195f" filter="url(#halo)">
+      <g fill="#c77791" filter="url(#halo)" opacity=".9">
         <circle cx="200" cy="152" r="12.5"/>
         <path d="M187 167 C193 163 207 163 213 167 C219 173 221 189 219 205 L181 205 C179 189 181 173 187 167 Z"/>
-        <path d="M188 169 C178 178 171 197 160 210" stroke="#b3195f" stroke-width="9" stroke-linecap="round" fill="none"/>
-        <path d="M212 169 C222 178 229 197 240 210" stroke="#b3195f" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M188 169 C178 178 171 197 160 210" stroke="#c77791" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M212 169 C222 178 229 197 240 210" stroke="#c77791" stroke-width="9" stroke-linecap="round" fill="none"/>
         <ellipse cx="156" cy="212" rx="6.5" ry="4"/><ellipse cx="244" cy="212" rx="6.5" ry="4"/>
         <path d="M150 215 C162 199 238 199 250 215 C253 227 236 233 200 233 C164 233 147 227 150 215 Z"/>
       </g>
@@ -187,7 +192,9 @@
       <div class="stat"><b id="days">0</b><span data-t="daysLogged"></span></div>
     </div>
     <div id="logWrap" class="hidden">
-      <div class="logtitle" data-t="dailyLog"></div>
+      <div class="logtitle" id="logToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="daylog">
+        <span class="chev" aria-hidden="true"></span><span data-t="dailyLog"></span>
+      </div>
       <div class="daylog" id="daylog"></div>
     </div>
     <span class="link" id="switch" data-t="notYou"></span>
@@ -349,6 +356,15 @@
   document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
     lang = b.dataset.lang; localStorage.setItem('yogLang', lang); applyLang();
   });
+  // Daily log starts collapsed; the choice is remembered on this device.
+  function setLogOpen(open) {
+    $('logWrap').classList.toggle('open', open);
+    $('logToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    localStorage.setItem('yogLogOpen', open ? '1' : '0');
+  }
+  setLogOpen(localStorage.getItem('yogLogOpen') === '1');
+  $('logToggle').onclick = () => setLogOpen(!$('logWrap').classList.contains('open'));
+  $('logToggle').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('logToggle').click(); } };
   $('testDate').onchange = () => { localStorage.setItem('yogTestDate', $('testDate').value); load(); };
   $('nameBtn').onclick = () => {
     const p = { first: $('first').value.trim(), last: $('last').value.trim(), area: $('area').value.trim() };
@@ -377,8 +393,8 @@
     for (let i = 0; i < 36; i++) {
       const p = document.createElementNS(ns, 'path');
       p.setAttribute('d', 'M200 34 L' + (200 - (i % 2 ? 7 : 13)) + ' -400 L' + (200 + (i % 2 ? 7 : 13)) + ' -400 Z');
-      p.setAttribute('fill', '#fff6d6');
-      p.setAttribute('opacity', i % 2 ? '.18' : '.3');
+      p.setAttribute('fill', '#ffffff');
+      p.setAttribute('opacity', i % 2 ? '.18' : '.32');
       p.setAttribute('transform', 'rotate(' + (i * 10) + ' 200 34)');
       g.appendChild(p);
     }
