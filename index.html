@@ -23,21 +23,20 @@
   }
 
   /* Language toggle */
-  .lang { position: absolute; top: 14px; right: 14px; display: flex; padding: 3px; border-radius: 999px;
-          background: #fdf3f5; border: 1px solid #f1dbe1; }
+  .lang { position: absolute; top: 14px; right: 14px; z-index: 2; display: flex; padding: 3px; border-radius: 999px;
+          background: rgba(255,255,255,.85); border: 1px solid #f1dbe1; }
   .lang button { width: auto; margin: 0; padding: 5px 11px; font-size: 13px; font-weight: 700; border-radius: 999px;
                  background: transparent; color: #b5495f; box-shadow: none; }
   .lang button.on { background: linear-gradient(135deg, #e8a33d 0%, #d9707f 100%); color: #fff; }
 
-  /* Shiv Baba: point of light */
-  .jyoti { width: 120px; height: 140px; margin: 0 auto 4px; position: relative; }
-  .jyoti .halo {
-    position: absolute; inset: 0; border-radius: 50%;
-    background: radial-gradient(ellipse at center, rgba(255,214,140,.65) 0%, rgba(255,214,140,0) 68%);
-    animation: breathe 4s ease-in-out infinite;
-  }
-  .jyoti svg { position: relative; width: 100%; height: 100%; }
-  @keyframes breathe { 0%,100% { transform: scale(.92); opacity: .75; } 50% { transform: scale(1.08); opacity: 1; } }
+  /* Hero: point of light above a meditating soul */
+  .hero { margin: -26px -24px 16px; aspect-ratio: 400 / 240; overflow: hidden; border-radius: 24px 24px 0 0; }
+  .hero svg { display: block; width: 100%; height: 100%; }
+  .rays { transform-origin: 200px 34px; animation: spin 120s linear infinite; }
+  .pulse { transform-origin: 200px 34px; animation: breathe 4s ease-in-out infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes breathe { 0%,100% { transform: scale(.85); opacity: .8; } 50% { transform: scale(1.15); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .rays, .pulse { animation: none; } }
 
   .omshanti { font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: 3px;
               text-transform: uppercase; color: #c08a3e; margin-bottom: 2px; }
@@ -102,23 +101,52 @@
     <button data-lang="hi">हिंदी</button>
   </div>
 
-  <div class="jyoti" aria-hidden="true">
-    <div class="halo"></div>
-    <svg viewBox="0 0 120 140">
+  <div class="hero" aria-hidden="true">
+    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <radialGradient id="flame" cx="50%" cy="50%" r="50%">
-          <stop offset="0%"  stop-color="#ffffff"/>
-          <stop offset="28%" stop-color="#fff3c4"/>
-          <stop offset="62%" stop-color="#ffb347"/>
-          <stop offset="100%" stop-color="#e2553a"/>
+        <radialGradient id="sky" cx="50%" cy="14%" r="95%">
+          <stop offset="0%"  stop-color="#fffbe8"/>
+          <stop offset="14%" stop-color="#ffe08a"/>
+          <stop offset="40%" stop-color="#f9b046"/>
+          <stop offset="72%" stop-color="#ee7e3a"/>
+          <stop offset="100%" stop-color="#dc5b3a"/>
         </radialGradient>
-        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="4" result="b"/>
-          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        <radialGradient id="star" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="35%" stop-color="#fffbe6" stop-opacity=".95"/>
+          <stop offset="100%" stop-color="#fff3c4" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+          <stop offset="100%" stop-color="#ffd6e4" stop-opacity=".55"/>
+        </linearGradient>
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+        <filter id="halo" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3" result="b"/>
+          <feFlood flood-color="#ffffff" flood-opacity=".7"/><feComposite in2="b" operator="in" result="g"/>
+          <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>
-      <ellipse cx="60" cy="70" rx="30" ry="42" fill="url(#flame)" filter="url(#glow)"/>
-      <circle cx="60" cy="70" r="4.5" fill="#ffffff"/>
+      <rect width="400" height="240" fill="url(#sky)"/>
+      <g id="rays" class="rays"></g>
+      <g fill="#fff8dc" opacity=".8">
+        <circle cx="70" cy="60" r="1.4"/><circle cx="330" cy="48" r="1.2"/><circle cx="300" cy="150" r="1.5"/>
+        <circle cx="96" cy="170" r="1.2"/><circle cx="352" cy="110" r="1"/><circle cx="40" cy="120" r="1"/>
+      </g>
+      <path d="M198 34 L202 34 L208 146 L192 146 Z" fill="url(#beam)" filter="url(#soft)"/>
+      <path d="M199.2 34 L200.8 34 L203 146 L197 146 Z" fill="#ffffff" opacity=".9"/>
+      <circle class="pulse" cx="200" cy="34" r="22" fill="url(#star)"/>
+      <circle cx="200" cy="34" r="3.2" fill="#ffffff"/>
+      <g fill="#b3195f" filter="url(#halo)">
+        <circle cx="200" cy="152" r="12.5"/>
+        <path d="M187 167 C193 163 207 163 213 167 C219 173 221 189 219 205 L181 205 C179 189 181 173 187 167 Z"/>
+        <path d="M188 169 C178 178 171 197 160 210" stroke="#b3195f" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M212 169 C222 178 229 197 240 210" stroke="#b3195f" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <ellipse cx="156" cy="212" rx="6.5" ry="4"/><ellipse cx="244" cy="212" rx="6.5" ry="4"/>
+        <path d="M150 215 C162 199 238 199 250 215 C253 227 236 233 200 233 C164 233 147 227 150 215 Z"/>
+      </g>
+      <circle cx="200" cy="149" r="5" fill="#ffffff" opacity=".55" filter="url(#soft)"/>
+      <circle cx="200" cy="149" r="2.2" fill="#ffffff"/>
     </svg>
   </div>
   <div class="omshanti" data-t="omShanti"></div>
@@ -176,15 +204,15 @@
   const T = {
     en: {
       omShanti: 'Om Shanti', title: 'Yog Hours', loading: 'Loading…',
-      testMode: 'TEST MODE', pretend: 'pretend today is:',
+      testMode: 'TEST MODE', pretend: 'Pretend Today Is:',
       name: 'Name', namePh: 'e.g. Priya', surname: 'Surname', surnamePh: 'e.g. Sharma',
-      area: 'Area', areaExample: 'Example: Waghbil, Hiranandani, Ovala', areaPh: 'Your area',
+      area: 'Area', areaExample: 'Example: Waghbil, Hiranandani, Ovala', areaPh: 'Your Area',
       sameSpelling: 'Please use the same spelling every day.', continue: 'Continue',
-      hello: 'Om Shanti, {name}', myTotal: 'my total logged hours',
-      hoursFor: 'Meditation hours for {date}', hoursPh: 'e.g. 1.5', logBtn: 'Submit meditation hours', bhatti: 'Yog Bhatti : 18 Dec - 18 Jan',
+      hello: 'Om Shanti, {name}', myTotal: 'My Total Logged Hours',
+      hoursFor: 'Meditation Hours for {date}', hoursPh: 'e.g. 1.5', logBtn: 'Submit Meditation Hours', bhatti: 'Yog Bhatti : 18 Dec - 18 Jan',
       done: '✓ {date}: {hours} hrs logged. Come back tomorrow!',
-      daysLogged: 'days logged', dailyLog: 'My daily log', today: 'today', hrs: 'hrs',
-      notYou: 'Not you? Change details', footer: 'I am a peaceful soul',
+      daysLogged: 'Days Logged', dailyLog: 'My Daily Log', today: 'today', hrs: 'hrs',
+      notYou: 'Not You? Change Details', footer: 'I Am a Peaceful Soul',
       opens: 'Logging opens on {date}', ended: 'The challenge has ended. Thank you!', todayIs: 'Today, {date}',
       errFill: 'Please fill in name, surname and area.', errHours: 'Enter your hours.',
       errConnect: 'Could not connect. Check your internet and try again.',
@@ -237,6 +265,7 @@
   function parse(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
   function fmtDate(s) { return parse(s).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' }); }
   function fmtDay(s) { return parse(s).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }); }
+  function cap(s) { return String(s || '').replace(/(^|[\s\-'])(\S)/g, (m, p, c) => p + c.toUpperCase()); }
   function show(id, on) { $(id).classList.toggle('hidden', !on); }
   function screen(which) { ['nameBox', 'logBox'].forEach(id => show(id, id === which)); }
 
@@ -277,8 +306,8 @@
     if (s.testMode) $('testDate').value = s.today;
     if (!person || !s.person) { screen('nameBox'); return; }
     screen('logBox');
-    $('hello').textContent = t('hello', { name: s.person.first + ' ' + s.person.last });
-    $('who').textContent = s.person.area;
+    $('hello').textContent = t('hello', { name: cap(s.person.first) + ' ' + cap(s.person.last) });
+    $('who').textContent = cap(s.person.area);
     $('total').textContent = s.total;
     $('days').textContent = s.days;
     renderLog(s);
@@ -341,6 +370,19 @@
         api('status', { person: person }).then(render).catch(() => {});
       });
   };
+
+  // Sun rays behind the point of light.
+  (function () {
+    const g = $('rays'), ns = 'http://www.w3.org/2000/svg';
+    for (let i = 0; i < 36; i++) {
+      const p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', 'M200 34 L' + (200 - (i % 2 ? 7 : 13)) + ' -400 L' + (200 + (i % 2 ? 7 : 13)) + ' -400 Z');
+      p.setAttribute('fill', '#fff6d6');
+      p.setAttribute('opacity', i % 2 ? '.18' : '.3');
+      p.setAttribute('transform', 'rotate(' + (i * 10) + ' 200 34)');
+      g.appendChild(p);
+    }
+  })();
 
   applyLang();
   load();
