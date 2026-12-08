@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
 <title>Yog Hours</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   body {
@@ -16,10 +16,18 @@
       linear-gradient(170deg, #fffdf8 0%, #fdf1f4 55%, #fbe9ee 100%);
   }
   .card {
+    position: relative;
     width: 92%; max-width: 430px; margin: 28px 0; padding: 26px 24px 24px; text-align: center;
     background: rgba(255,255,255,.88); border: 1px solid #f1e2c4; border-radius: 24px;
     box-shadow: 0 12px 40px rgba(201,150,90,.18);
   }
+
+  /* Language toggle */
+  .lang { position: absolute; top: 14px; right: 14px; display: flex; padding: 3px; border-radius: 999px;
+          background: #fdf3f5; border: 1px solid #f1dbe1; }
+  .lang button { width: auto; margin: 0; padding: 5px 11px; font-size: 13px; font-weight: 700; border-radius: 999px;
+                 background: transparent; color: #b5495f; box-shadow: none; }
+  .lang button.on { background: linear-gradient(135deg, #e8a33d 0%, #d9707f 100%); color: #fff; }
 
   /* Shiv Baba: point of light */
   .jyoti { width: 120px; height: 140px; margin: 0 auto 4px; position: relative; }
@@ -76,10 +84,22 @@
   .row.miss .h { color: #cdb9a5; font-weight: 400; }
   .row.today { background: #fff6e3; }
   .hidden { display: none; }
+
+  /* Hindi: Devanagari fonts */
+  body.hi { font-family: 'Noto Sans Devanagari', 'Nunito', sans-serif; }
+  body.hi h1, body.hi .hello, body.hi .logtitle, body.hi .footer, body.hi .omshanti {
+    font-family: 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', serif; }
+  body.hi .omshanti { letter-spacing: 1px; font-size: 16px; }
+  body.hi .footer { font-style: normal; }
 </style>
 </head>
 <body>
 <div class="card">
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="en">English</button>
+    <button data-lang="hi">हिंदी</button>
+  </div>
+
   <div class="jyoti" aria-hidden="true">
     <div class="halo"></div>
     <svg viewBox="0 0 120 140">
@@ -99,106 +119,176 @@
       <circle cx="60" cy="70" r="4.5" fill="#ffffff"/>
     </svg>
   </div>
-  <div class="omshanti">Om Shanti</div>
-  <h1>Yog Hours</h1>
+  <div class="omshanti" data-t="omShanti"></div>
+  <h1 data-t="title"></h1>
   <div class="divider"></div>
-  <div class="sub" id="sub">Loading&hellip;</div>
+  <div class="sub" id="sub"></div>
   <div id="testBox" class="hidden" style="margin:-8px 0 16px;padding:10px;border:1px dashed #d9707f;border-radius:12px;background:#fff5f7">
-    <div class="hint" style="margin:0 0 6px;text-align:center;color:#b5495f"><b>TEST MODE</b> - pretend today is:</div>
+    <div class="hint" style="margin:0 0 6px;text-align:center;color:#b5495f"><b data-t="testMode"></b> - <span data-t="pretend"></span></div>
     <input id="testDate" type="date" style="padding:8px;font-size:15px">
   </div>
 
   <!-- Step 1: who are you -->
   <div id="nameBox" class="hidden">
-    <label for="first">Name</label>
-    <input id="first" autocomplete="given-name" placeholder="e.g. Priya">
-    <label for="last">Surname</label>
-    <input id="last" autocomplete="family-name" placeholder="e.g. Sharma">
-    <label for="area">Area</label>
-    <div class="hint" style="margin:0 0 6px">Example: Waghbil, Hiranandani, Ovala</div>
-    <input id="area" placeholder="Your area">
-    <div class="hint">Please use the same spelling every day.</div>
-    <button id="nameBtn">Continue</button>
+    <label for="first" data-t="name"></label>
+    <input id="first" autocomplete="given-name" data-ph="namePh">
+    <label for="last" data-t="surname"></label>
+    <input id="last" autocomplete="family-name" data-ph="surnamePh">
+    <label for="area" data-t="area"></label>
+    <div class="hint" style="margin:0 0 6px" data-t="areaExample"></div>
+    <input id="area" data-ph="areaPh">
+    <div class="hint" data-t="sameSpelling"></div>
+    <button id="nameBtn" data-t="continue"></button>
   </div>
 
   <!-- Step 2: log -->
   <div id="logBox" class="hidden">
     <div id="hello" class="hello"></div>
     <div id="who" class="hint" style="text-align:center;margin-top:2px"></div>
-    <div class="bigtotal"><b id="total">0</b><span>my total logged hours</span></div>
+    <div class="bigtotal"><b id="total">0</b><span data-t="myTotal"></span></div>
     <div id="form">
-      <label for="hours" id="hoursLabel">Hours of meditation today</label>
-      <input id="hours" type="number" inputmode="decimal" min="0.25" max="24" step="0.25" placeholder="e.g. 1.5">
-      <button id="logBtn">Log today's hours</button>
+      <label for="hours" id="hoursLabel"></label>
+      <input id="hours" type="number" inputmode="decimal" min="0.25" max="24" step="0.25" data-ph="hoursPh">
+      <button id="logBtn" data-t="logBtn"></button>
     </div>
     <div id="done" class="done hidden"></div>
     <div class="stats">
-      <div class="stat"><b id="days">0</b><span>days logged</span></div>
+      <div class="stat"><b id="days">0</b><span data-t="daysLogged"></span></div>
     </div>
     <div id="logWrap" class="hidden">
-      <div class="logtitle">My daily log</div>
+      <div class="logtitle" data-t="dailyLog"></div>
       <div class="daylog" id="daylog"></div>
     </div>
-    <span class="link" id="switch">Not you? Change details</span>
+    <span class="link" id="switch" data-t="notYou"></span>
   </div>
 
   <div class="err" id="err"></div>
-  <div class="footer">I am a peaceful soul</div>
+  <div class="footer" data-t="footer"></div>
 </div>
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbzsOeyh4DpBu-F9uzgep-oldjg9yZSEjpDcMO3Br0NnMJzXTnf8iXyce7LmHqgpBrMQaQ/exec';
   const $ = id => document.getElementById(id);
 
-  // Plain-text POST keeps this a simple request (no CORS preflight) and sends no Google cookies.
-  function api(action, data) {
-    const body = Object.assign({ action: action, testDate: localStorage.getItem('yogTestDate') || '' }, data);
-    return fetch(API_URL, { method: 'POST', body: JSON.stringify(body) })
-      .then(r => r.json())
-      .then(j => { if (j.error) throw new Error(j.error); return j; })
-      .catch(e => { throw new Error(e.message === 'Failed to fetch' ? 'Could not connect. Check your internet and try again.' : e.message); });
-  }
+  const T = {
+    en: {
+      omShanti: 'Om Shanti', title: 'Yog Hours', loading: 'Loading…',
+      testMode: 'TEST MODE', pretend: 'pretend today is:',
+      name: 'Name', namePh: 'e.g. Priya', surname: 'Surname', surnamePh: 'e.g. Sharma',
+      area: 'Area', areaExample: 'Example: Waghbil, Hiranandani, Ovala', areaPh: 'Your area',
+      sameSpelling: 'Please use the same spelling every day.', continue: 'Continue',
+      hello: 'Om Shanti, {name}', myTotal: 'my total logged hours',
+      hoursFor: 'Meditation hours for {date}', hoursPh: 'e.g. 1.5', logBtn: "Log today's hours",
+      done: '✓ {date}: {hours} hrs logged. Come back tomorrow!',
+      daysLogged: 'days logged', dailyLog: 'My daily log', today: 'today', hrs: 'hrs',
+      notYou: 'Not you? Change details', footer: 'I am a peaceful soul',
+      opens: 'Logging opens on {date}', ended: 'The challenge has ended. Thank you!', todayIs: 'Today, {date}',
+      errFill: 'Please fill in name, surname and area.', errHours: 'Enter your hours.',
+      errConnect: 'Could not connect. Check your internet and try again.',
+      errAlready: 'You have already logged today. Come back tomorrow!',
+      errRange: 'Hours must be more than 0 and at most 24.',
+      errEnded: 'The challenge has ended.', errNotOpen: 'Logging has not opened yet.',
+      errDetails: 'Please enter your name, surname and area.'
+    },
+    hi: {
+      omShanti: 'ओम शांति', title: 'योग घंटे', loading: 'लोड हो रहा है…',
+      testMode: 'टेस्ट मोड', pretend: 'मान लें आज की तारीख है:',
+      name: 'नाम', namePh: 'जैसे प्रिया', surname: 'उपनाम', surnamePh: 'जैसे शर्मा',
+      area: 'क्षेत्र', areaExample: 'उदाहरण: वाघबिल, हीरानंदानी, ओवला', areaPh: 'आपका क्षेत्र',
+      sameSpelling: 'कृपया हर दिन एक ही स्पेलिंग लिखें।', continue: 'आगे बढ़ें',
+      hello: 'ओम शांति, {name}', myTotal: 'मेरे कुल योग घंटे',
+      hoursFor: '{date} के योग घंटे', hoursPh: 'जैसे 1.5', logBtn: 'आज के घंटे दर्ज करें',
+      done: '✓ {date}: {hours} घंटे दर्ज हुए। कल फिर आइए!',
+      daysLogged: 'दिन दर्ज', dailyLog: 'मेरा दैनिक रिकॉर्ड', today: 'आज', hrs: 'घंटे',
+      notYou: 'आप नहीं हैं? विवरण बदलें', footer: 'मैं एक शांत आत्मा हूँ',
+      opens: 'लॉगिंग {date} से शुरू होगी', ended: 'चुनौती समाप्त हो गई है। धन्यवाद!', todayIs: 'आज, {date}',
+      errFill: 'कृपया नाम, उपनाम और क्षेत्र भरें।', errHours: 'अपने घंटे लिखें।',
+      errConnect: 'कनेक्ट नहीं हो सका। इंटरनेट जाँचें और फिर से कोशिश करें।',
+      errAlready: 'आप आज के घंटे दर्ज कर चुके हैं। कल फिर आइए!',
+      errRange: 'घंटे 0 से अधिक और अधिकतम 24 होने चाहिए।',
+      errEnded: 'चुनौती समाप्त हो गई है।', errNotOpen: 'लॉगिंग अभी शुरू नहीं हुई है।',
+      errDetails: 'कृपया अपना नाम, उपनाम और क्षेत्र लिखें।'
+    }
+  };
+  // Server messages are English; map them to translation keys.
+  const SERVER_ERR = [
+    [/already logged today/i, 'errAlready'], [/Hours must be/i, 'errRange'], [/challenge has ended/i, 'errEnded'],
+    [/Logging opens on/i, 'errNotOpen'], [/name, surname and area/i, 'errDetails']
+  ];
+
+  // A ?lang=hi or ?lang=en link sets the language; otherwise use the last choice on this device.
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  if (urlLang === 'hi' || urlLang === 'en') localStorage.setItem('yogLang', urlLang);
+  let lang = localStorage.getItem('yogLang') === 'hi' ? 'hi' : 'en';
   let person = null;
   try { person = JSON.parse(localStorage.getItem('yogPerson') || 'null'); } catch (e) { person = null; }
+  let lastStatus = null;
+  let lastErr = '';
 
-  function fmtDate(s) {
-    const [y, m, d] = s.split('-').map(Number);
-    return new Date(y, m - 1, d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  function t(key, vars) {
+    let s = T[lang][key] || T.en[key] || key;
+    Object.keys(vars || {}).forEach(k => { s = s.replace('{' + k + '}', vars[k]); });
+    return s;
   }
-  function fmtDay(s) {
-    const [y, m, d] = s.split('-').map(Number);
-    return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
-  }
+  function locale() { return lang === 'hi' ? 'hi-IN' : 'en-GB'; }
+  function parse(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+  function fmtDate(s) { return parse(s).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function fmtDay(s) { return parse(s).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }); }
   function show(id, on) { $(id).classList.toggle('hidden', !on); }
-  function err(msg) { $('err').textContent = msg || ''; }
   function screen(which) { ['nameBox', 'logBox'].forEach(id => show(id, id === which)); }
 
+  // Errors are stored as keys (or raw text) so they re-translate when the language changes.
+  function err(keyOrMsg) { lastErr = keyOrMsg || ''; paintErr(); }
+  function paintErr() { $('err').textContent = lastErr ? (T.en[lastErr] ? t(lastErr) : lastErr) : ''; }
+  function errFromServer(e) {
+    const hit = SERVER_ERR.find(p => p[0].test(e.message));
+    err(hit ? hit[1] : e.message);
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.body.classList.toggle('hi', lang === 'hi');
+    document.title = t('title');
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph); });
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+    if (lastStatus) render(lastStatus); else $('sub').textContent = t('loading');
+    paintErr();
+  }
+
+  function api(action, data) {
+    const body = Object.assign({ action: action, testDate: localStorage.getItem('yogTestDate') || '' }, data);
+    // Plain-text POST keeps this a simple request (no CORS preflight) and sends no Google cookies.
+    return fetch(API_URL, { method: 'POST', body: JSON.stringify(body) })
+      .then(r => r.json(), () => { throw new Error('__connect'); })
+      .then(j => { if (j.error) throw new Error(j.error); return j; });
+  }
+  function onFail(e) { if (e.message === '__connect') err('errConnect'); else errFromServer(e); }
+
   function render(s) {
-    $('sub').textContent = s.phase === 'before' ? 'Logging opens on ' + fmtDay(s.start)
-                         : s.phase === 'after'  ? 'The challenge has ended. Thank you!'
-                         : 'Today, ' + fmtDay(s.today);
+    lastStatus = s;
+    $('sub').textContent = s.phase === 'before' ? t('opens', { date: fmtDay(s.start) })
+                         : s.phase === 'after'  ? t('ended')
+                         : t('todayIs', { date: fmtDay(s.today) });
     show('testBox', !!s.testMode);
     if (s.testMode) $('testDate').value = s.today;
     if (!person || !s.person) { screen('nameBox'); return; }
     screen('logBox');
-    $('hello').textContent = 'Om Shanti, ' + s.person.first + ' ' + s.person.last;
+    $('hello').textContent = t('hello', { name: s.person.first + ' ' + s.person.last });
     $('who').textContent = s.person.area;
     $('total').textContent = s.total;
     $('days').textContent = s.days;
     renderLog(s);
-    $('hoursLabel').textContent = 'Meditation hours for ' + fmtDay(s.today);
+    $('hoursLabel').textContent = t('hoursFor', { date: fmtDay(s.today) });
     const canLog = s.phase === 'open' && s.loggedToday === null;
     show('form', canLog);
     show('done', !canLog && s.phase === 'open');
-    if (s.loggedToday !== null) {
-      $('done').textContent = '\u2713 ' + fmtDay(s.today) + ': ' + s.loggedToday + ' hrs logged. Come back tomorrow!';
-    }
+    if (s.loggedToday !== null) $('done').textContent = t('done', { date: fmtDay(s.today), hours: s.loggedToday });
   }
 
   function addDays(iso, n) {
     const [y, m, d] = iso.split('-').map(Number);
-    const t = new Date(Date.UTC(y, m - 1, d + n));
-    return t.toISOString().slice(0, 10);
+    return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
   }
   function renderLog(s) {
     const last = s.today < s.end ? s.today : s.end;
@@ -210,10 +300,10 @@
       const row = document.createElement('div');
       row.className = 'row' + (has ? '' : ' miss') + (d === s.today ? ' today' : '');
       const a = document.createElement('span');
-      a.textContent = fmtDate(d) + (d === s.today ? ' (today)' : '');
+      a.textContent = fmtDate(d) + (d === s.today ? ' (' + t('today') + ')' : '');
       const b = document.createElement('span');
       b.className = 'h';
-      b.textContent = has ? s.history[d] + ' hrs' : '-';
+      b.textContent = has ? s.history[d] + ' ' + t('hrs') : '-';
       row.appendChild(a); row.appendChild(b); box.appendChild(row);
     }
     show('logWrap', true);
@@ -221,13 +311,16 @@
 
   function load() {
     err('');
-    api('status', { person: person }).then(render).catch(e => err(e.message));
+    api('status', { person: person }).then(render).catch(onFail);
   }
 
+  document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
+    lang = b.dataset.lang; localStorage.setItem('yogLang', lang); applyLang();
+  });
   $('testDate').onchange = () => { localStorage.setItem('yogTestDate', $('testDate').value); load(); };
   $('nameBtn').onclick = () => {
     const p = { first: $('first').value.trim(), last: $('last').value.trim(), area: $('area').value.trim() };
-    if (!p.first || !p.last || p.area.length < 2) return err('Please fill in name, surname and area.');
+    if (!p.first || !p.last || p.area.length < 2) return err('errFill');
     person = p; localStorage.setItem('yogPerson', JSON.stringify(p)); load();
   };
   $('switch').onclick = () => {
@@ -236,12 +329,17 @@
   };
   $('logBtn').onclick = () => {
     const h = $('hours').value;
-    if (!h) return err('Enter your hours.');
+    if (!h) return err('errHours');
     $('logBtn').disabled = true; err('');
     api('log', { person: person, hours: h })
       .then(s => { $('logBtn').disabled = false; $('hours').value = ''; render(s); })
-      .catch(e => { $('logBtn').disabled = false; err(e.message); load(); });
+      .catch(e => {
+        $('logBtn').disabled = false; onFail(e);
+        api('status', { person: person }).then(render).catch(() => {});
+      });
   };
+
+  applyLang();
   load();
 </script>
 </body>
