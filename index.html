@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Yog Hours</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: 'Nunito', -apple-system, Segoe UI, Roboto, sans-serif; color: #5b4636;
+    background:
+      radial-gradient(circle at 50% 0%, #fff8e7 0%, rgba(255,248,231,0) 55%),
+      linear-gradient(170deg, #fffdf8 0%, #fdf1f4 55%, #fbe9ee 100%);
+  }
+  .card {
+    width: 92%; max-width: 430px; margin: 28px 0; padding: 26px 24px 24px; text-align: center;
+    background: rgba(255,255,255,.88); border: 1px solid #f1e2c4; border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(201,150,90,.18);
+  }
+
+  /* Shiv Baba: point of light */
+  .jyoti { width: 120px; height: 140px; margin: 0 auto 4px; position: relative; }
+  .jyoti .halo {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255,214,140,.65) 0%, rgba(255,214,140,0) 68%);
+    animation: breathe 4s ease-in-out infinite;
+  }
+  .jyoti svg { position: relative; width: 100%; height: 100%; }
+  @keyframes breathe { 0%,100% { transform: scale(.92); opacity: .75; } 50% { transform: scale(1.08); opacity: 1; } }
+
+  .omshanti { font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: 3px;
+              text-transform: uppercase; color: #c08a3e; margin-bottom: 2px; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 32px; margin: 0;
+       color: #8a3b4a; }
+  .divider { width: 70px; height: 2px; margin: 10px auto 12px;
+             background: linear-gradient(90deg, transparent, #d4a24c, transparent); }
+  .sub { color: #8c7563; font-size: 14px; margin-bottom: 20px; }
+
+  label { display: block; text-align: left; font-size: 13px; font-weight: 600; color: #8c7563; margin: 14px 0 6px; }
+  input { width: 100%; padding: 13px 15px; font-size: 17px; font-family: inherit; color: #5b4636;
+          background: #fffdf9; border: 1px solid #ead9bb; border-radius: 14px; outline: none; }
+  input:focus { border-color: #d4a24c; box-shadow: 0 0 0 3px rgba(212,162,76,.18); }
+  button { width: 100%; margin-top: 18px; padding: 14px; font-size: 17px; font-weight: 700; font-family: inherit;
+           color: #fff; border: 0; border-radius: 14px; cursor: pointer;
+           background: linear-gradient(135deg, #e8a33d 0%, #d9707f 100%);
+           box-shadow: 0 6px 18px rgba(217,112,127,.30); }
+  button:disabled { opacity: .55; cursor: default; }
+
+  .hello { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: #8a3b4a; }
+  .done { margin-top: 14px; padding: 16px; border-radius: 16px; font-size: 16px;
+          background: #fff6e3; color: #8a5a1c; border: 1px solid #f3dfb4; }
+  .stats { display: flex; gap: 10px; margin-top: 18px; }
+  .stat { flex: 1; padding: 12px 6px; border-radius: 16px; background: #fdf3f5; border: 1px solid #f6dde3; }
+  .stat b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #b5495f; }
+  .stat span { font-size: 12px; color: #8c7563; }
+  .err { color: #b3261e; font-size: 14px; margin-top: 12px; min-height: 18px; }
+  .link { color: #c08a3e; font-size: 13px; cursor: pointer; margin-top: 16px; display: inline-block; }
+  .footer { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px;
+            color: #a8907b; margin-top: 18px; }
+  .hint { font-size: 13px; color: #a08a76; text-align: left; margin-top: 8px; line-height: 1.4; }
+  .bigtotal { margin: 16px auto 4px; width: 150px; height: 150px; border-radius: 50%;
+              display: flex; flex-direction: column; align-items: center; justify-content: center;
+              background: radial-gradient(circle, #fffaf0 0%, #fdeedb 100%); border: 2px solid #ecd2a2;
+              box-shadow: 0 0 0 6px #fdf6ea, 0 8px 24px rgba(212,162,76,.25); }
+  .bigtotal b { font-family: 'Cormorant Garamond', serif; font-size: 46px; line-height: 1; color: #8a3b4a; }
+  .bigtotal span { font-size: 12px; color: #8c7563; margin-top: 4px; letter-spacing: .5px; }
+  .logtitle { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: #8a3b4a;
+              margin: 22px 0 8px; text-align: left; }
+  .daylog { max-height: 260px; overflow-y: auto; border: 1px solid #f1e2c4; border-radius: 14px; background: #fffdf9; }
+  .row { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 15px; border-bottom: 1px solid #f6ead6; }
+  .row:last-child { border-bottom: 0; }
+  .row .h { font-weight: 700; color: #b5495f; }
+  .row.miss .h { color: #cdb9a5; font-weight: 400; }
+  .row.today { background: #fff6e3; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="jyoti" aria-hidden="true">
+    <div class="halo"></div>
+    <svg viewBox="0 0 120 140">
+      <defs>
+        <radialGradient id="flame" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"  stop-color="#ffffff"/>
+          <stop offset="28%" stop-color="#fff3c4"/>
+          <stop offset="62%" stop-color="#ffb347"/>
+          <stop offset="100%" stop-color="#e2553a"/>
+        </radialGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <ellipse cx="60" cy="70" rx="30" ry="42" fill="url(#flame)" filter="url(#glow)"/>
+      <circle cx="60" cy="70" r="4.5" fill="#ffffff"/>
+    </svg>
+  </div>
+  <div class="omshanti">Om Shanti</div>
+  <h1>Yog Hours</h1>
+  <div class="divider"></div>
+  <div class="sub" id="sub">Loading&hellip;</div>
+  <div id="testBox" class="hidden" style="margin:-8px 0 16px;padding:10px;border:1px dashed #d9707f;border-radius:12px;background:#fff5f7">
+    <div class="hint" style="margin:0 0 6px;text-align:center;color:#b5495f"><b>TEST MODE</b> - pretend today is:</div>
+    <input id="testDate" type="date" style="padding:8px;font-size:15px">
+  </div>
+
+  <!-- Step 1: who are you -->
+  <div id="nameBox" class="hidden">
+    <label for="first">Name</label>
+    <input id="first" autocomplete="given-name" placeholder="e.g. Priya">
+    <label for="last">Surname</label>
+    <input id="last" autocomplete="family-name" placeholder="e.g. Sharma">
+    <label for="area">Area</label>
+    <div class="hint" style="margin:0 0 6px">Example: Waghbil, Hiranandani, Ovala</div>
+    <input id="area" placeholder="Your area">
+    <div class="hint">Please use the same spelling every day.</div>
+    <button id="nameBtn">Continue</button>
+  </div>
+
+  <!-- Step 2: log -->
+  <div id="logBox" class="hidden">
+    <div id="hello" class="hello"></div>
+    <div id="who" class="hint" style="text-align:center;margin-top:2px"></div>
+    <div class="bigtotal"><b id="total">0</b><span>my Yog hours</span></div>
+    <div id="form">
+      <label for="hours" id="hoursLabel">Hours of meditation today</label>
+      <input id="hours" type="number" inputmode="decimal" min="0.25" max="24" step="0.25" placeholder="e.g. 1.5">
+      <button id="logBtn">Log today's hours</button>
+    </div>
+    <div id="done" class="done hidden"></div>
+    <div class="stats">
+      <div class="stat"><b id="days">0</b><span>days logged</span></div>
+      <div class="stat"><b id="group">0</b><span>group hours</span></div>
+    </div>
+    <div id="logWrap" class="hidden">
+      <div class="logtitle">My daily log</div>
+      <div class="daylog" id="daylog"></div>
+    </div>
+    <span class="link" id="switch">Not you? Change details</span>
+  </div>
+
+  <div class="err" id="err"></div>
+  <div class="footer">I am a peaceful soul</div>
+</div>
+
+<script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycbzsOeyh4DpBu-F9uzgep-oldjg9yZSEjpDcMO3Br0NnMJzXTnf8iXyce7LmHqgpBrMQaQ/exec';
+  const $ = id => document.getElementById(id);
+
+  // Plain-text POST keeps this a simple request (no CORS preflight) and sends no Google cookies.
+  function api(action, data) {
+    const body = Object.assign({ action: action, testDate: localStorage.getItem('yogTestDate') || '' }, data);
+    return fetch(API_URL, { method: 'POST', body: JSON.stringify(body) })
+      .then(r => r.json())
+      .then(j => { if (j.error) throw new Error(j.error); return j; })
+      .catch(e => { throw new Error(e.message === 'Failed to fetch' ? 'Could not connect. Check your internet and try again.' : e.message); });
+  }
+  let person = null;
+  try { person = JSON.parse(localStorage.getItem('yogPerson') || 'null'); } catch (e) { person = null; }
+
+  function fmtDate(s) {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function fmtDay(s) {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  }
+  function show(id, on) { $(id).classList.toggle('hidden', !on); }
+  function err(msg) { $('err').textContent = msg || ''; }
+  function screen(which) { ['nameBox', 'logBox'].forEach(id => show(id, id === which)); }
+
+  function render(s) {
+    $('sub').textContent = s.phase === 'before' ? 'Logging opens on ' + fmtDay(s.start)
+                         : s.phase === 'after'  ? 'The challenge has ended. Thank you!'
+                         : 'Today, ' + fmtDay(s.today);
+    $('group').textContent = s.groupTotal;
+    show('testBox', !!s.testMode);
+    if (s.testMode) $('testDate').value = s.today;
+    if (!person || !s.person) { screen('nameBox'); return; }
+    screen('logBox');
+    $('hello').textContent = 'Om Shanti, ' + s.person.first + ' ' + s.person.last;
+    $('who').textContent = s.person.area;
+    $('total').textContent = s.total;
+    $('days').textContent = s.days;
+    renderLog(s);
+    $('hoursLabel').textContent = 'Meditation hours for ' + fmtDay(s.today);
+    const canLog = s.phase === 'open' && s.loggedToday === null;
+    show('form', canLog);
+    show('done', !canLog && s.phase === 'open');
+    if (s.loggedToday !== null) {
+      $('done').textContent = '\u2713 ' + fmtDay(s.today) + ': ' + s.loggedToday + ' hrs logged. Come back tomorrow!';
+    }
+  }
+
+  function addDays(iso, n) {
+    const [y, m, d] = iso.split('-').map(Number);
+    const t = new Date(Date.UTC(y, m - 1, d + n));
+    return t.toISOString().slice(0, 10);
+  }
+  function renderLog(s) {
+    const last = s.today < s.end ? s.today : s.end;
+    const box = $('daylog');
+    box.innerHTML = '';
+    if (s.today < s.start) { show('logWrap', false); return; }
+    for (let d = last; d >= s.start; d = addDays(d, -1)) {
+      const has = Object.prototype.hasOwnProperty.call(s.history, d);
+      const row = document.createElement('div');
+      row.className = 'row' + (has ? '' : ' miss') + (d === s.today ? ' today' : '');
+      const a = document.createElement('span');
+      a.textContent = fmtDate(d) + (d === s.today ? ' (today)' : '');
+      const b = document.createElement('span');
+      b.className = 'h';
+      b.textContent = has ? s.history[d] + ' hrs' : '-';
+      row.appendChild(a); row.appendChild(b); box.appendChild(row);
+    }
+    show('logWrap', true);
+  }
+
+  function load() {
+    err('');
+    api('status', { person: person }).then(render).catch(e => err(e.message));
+  }
+
+  $('testDate').onchange = () => { localStorage.setItem('yogTestDate', $('testDate').value); load(); };
+  $('nameBtn').onclick = () => {
+    const p = { first: $('first').value.trim(), last: $('last').value.trim(), area: $('area').value.trim() };
+    if (!p.first || !p.last || p.area.length < 2) return err('Please fill in name, surname and area.');
+    person = p; localStorage.setItem('yogPerson', JSON.stringify(p)); load();
+  };
+  $('switch').onclick = () => {
+    person = null; localStorage.removeItem('yogPerson');
+    ['first', 'last', 'area'].forEach(id => $(id).value = ''); load();
+  };
+  $('logBtn').onclick = () => {
+    const h = $('hours').value;
+    if (!h) return err('Enter your hours.');
+    $('logBtn').disabled = true; err('');
+    api('log', { person: person, hours: h })
+      .then(s => { $('logBtn').disabled = false; $('hours').value = ''; render(s); })
+      .catch(e => { $('logBtn').disabled = false; err(e.message); load(); });
+  };
+  load();
+</script>
+</body>
+</html>
