@@ -43,6 +43,8 @@
               text-transform: uppercase; color: #c08a3e; margin-bottom: 2px; }
   h1 { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 32px; margin: 0;
        color: #8a3b4a; }
+  .bhatti { display: inline-block; margin-top: 8px; padding: 5px 14px; border-radius: 999px; font-size: 14px; font-weight: 700;
+            color: #8a5a1c; background: #fff6e3; border: 1px solid #f3dfb4; letter-spacing: .3px; }
   .divider { width: 70px; height: 2px; margin: 10px auto 12px;
              background: linear-gradient(90deg, transparent, #d4a24c, transparent); }
   .sub { color: #8c7563; font-size: 14px; margin-bottom: 20px; }
@@ -121,6 +123,7 @@
   </div>
   <div class="omshanti" data-t="omShanti"></div>
   <h1 data-t="title"></h1>
+  <div class="bhatti" data-t="bhatti"></div>
   <div class="divider"></div>
   <div class="sub" id="sub"></div>
   <div id="testBox" class="hidden" style="margin:-8px 0 16px;padding:10px;border:1px dashed #d9707f;border-radius:12px;background:#fff5f7">
@@ -178,7 +181,7 @@
       area: 'Area', areaExample: 'Example: Waghbil, Hiranandani, Ovala', areaPh: 'Your area',
       sameSpelling: 'Please use the same spelling every day.', continue: 'Continue',
       hello: 'Om Shanti, {name}', myTotal: 'my total logged hours',
-      hoursFor: 'Meditation hours for {date}', hoursPh: 'e.g. 1.5', logBtn: "Log today's hours",
+      hoursFor: 'Meditation hours for {date}', hoursPh: 'e.g. 1.5', logBtn: 'Submit', bhatti: 'Yog Bhatti : 18 Dec - 18 Jan',
       done: '✓ {date}: {hours} hrs logged. Come back tomorrow!',
       daysLogged: 'days logged', dailyLog: 'My daily log', today: 'today', hrs: 'hrs',
       notYou: 'Not you? Change details', footer: 'I am a peaceful soul',
@@ -197,7 +200,7 @@
       area: 'क्षेत्र', areaExample: 'उदाहरण: वाघबिल, हीरानंदानी, ओवला', areaPh: 'आपका क्षेत्र',
       sameSpelling: 'कृपया हर दिन एक ही स्पेलिंग लिखें।', continue: 'आगे बढ़ें',
       hello: 'ओम शांति, {name}', myTotal: 'मेरे कुल योग घंटे',
-      hoursFor: '{date} के योग घंटे', hoursPh: 'जैसे 1.5', logBtn: 'आज के घंटे दर्ज करें',
+      hoursFor: '{date} के योग घंटे', hoursPh: 'जैसे 1.5', logBtn: 'जमा करें', bhatti: 'योग भट्टी : 18 दिसंबर - 18 जनवरी',
       done: '✓ {date}: {hours} घंटे दर्ज हुए। कल फिर आइए!',
       daysLogged: 'दिन दर्ज', dailyLog: 'मेरा दैनिक रिकॉर्ड', today: 'आज', hrs: 'घंटे',
       notYou: 'आप नहीं हैं? विवरण बदलें', footer: 'मैं एक शांत आत्मा हूँ',
