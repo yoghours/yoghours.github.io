@@ -1,0 +1,19 @@
+index.html
+  s_0c56cde7c48b07::t_e2d62616078ec0 69,128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a344eb88317522e4e67381bad87d95ba37d7fed5",
+  "prompts": {},
+  "sessions": {
+    "s_0c56cde7c48b07": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6bbc79e4-e3fa-4a71-9e60-c95032127068",
+        "model": "unknown"
+      },
+      "human_author": "Kashish1396 <220038056+Kashish1396@users.noreply.github.com>"
+    }
+  }
+}
