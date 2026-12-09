@@ -187,7 +187,10 @@
       <input id="hours" type="number" inputmode="decimal" min="0.25" max="24" step="0.25" data-ph="hoursPh">
       <button id="logBtn" data-t="logBtn"></button>
     </div>
-    <div id="done" class="done hidden"></div>
+    <div id="doneWrap" class="hidden">
+      <div id="done" class="done"></div>
+      <span class="link" id="changeToday" data-t="changeToday"></span>
+    </div>
     <div class="stats">
       <div class="stat"><b id="days">0</b><span data-t="daysLogged"></span></div>
     </div>
@@ -219,7 +222,8 @@
       hoursFor: 'Meditation Hours for {date}', hoursPh: 'e.g. 1.5', logBtn: 'Submit Meditation Hours', bhatti: 'Yog Bhatti : 18 Dec - 18 Jan',
       done: '✓ {date}: {hours} hrs logged. Come back tomorrow!',
       daysLogged: 'Days Logged', dailyLog: 'My Daily Log', today: 'today', hrs: 'hrs',
-      notYou: 'Not You? Change Details', footer: 'I Am a Peaceful Soul',
+      notYou: 'Not You? Change Details', changeToday: "Entered the wrong number? Change Today's Entry",
+      confirmChange: "Clear today's entry of {hours} hrs so you can enter it again?", footer: 'I Am a Peaceful Soul',
       opens: 'Logging opens on {date}', ended: 'The challenge has ended. Thank you!', todayIs: 'Today, {date}',
       errFill: 'Please fill in name, surname and area.', errHours: 'Enter your hours.',
       errConnect: 'Could not connect. Check your internet and try again.',
@@ -238,7 +242,8 @@
       hoursFor: '{date} के योग घंटे', hoursPh: 'जैसे 1.5', logBtn: 'आज के घंटे दर्ज करें', bhatti: 'योग भट्टी : 18 दिसंबर - 18 जनवरी',
       done: '✓ {date}: {hours} घंटे दर्ज हुए। कल फिर आइए!',
       daysLogged: 'दिन दर्ज', dailyLog: 'मेरा दैनिक रिकॉर्ड', today: 'आज', hrs: 'घंटे',
-      notYou: 'आप नहीं हैं? विवरण बदलें', footer: 'मैं एक शांत आत्मा हूँ',
+      notYou: 'आप नहीं हैं? विवरण बदलें', changeToday: 'गलत संख्या दर्ज हो गई? आज की प्रविष्टि बदलें',
+      confirmChange: 'आज के {hours} घंटे हटाकर फिर से दर्ज करना चाहते हैं?', footer: 'मैं एक शांत आत्मा हूँ',
       opens: 'लॉगिंग {date} से शुरू होगी', ended: 'चुनौती समाप्त हो गई है। धन्यवाद!', todayIs: 'आज, {date}',
       errFill: 'कृपया नाम, उपनाम और क्षेत्र भरें।', errHours: 'अपने घंटे लिखें।',
       errConnect: 'कनेक्ट नहीं हो सका। इंटरनेट जाँचें और फिर से कोशिश करें।',
@@ -321,7 +326,7 @@
     $('hoursLabel').textContent = t('hoursFor', { date: fmtDay(s.today) });
     const canLog = s.phase === 'open' && s.loggedToday === null;
     show('form', canLog);
-    show('done', !canLog && s.phase === 'open');
+    show('doneWrap', !canLog && s.phase === 'open');
     if (s.loggedToday !== null) $('done').textContent = t('done', { date: fmtDay(s.today), hours: s.loggedToday });
   }
 
@@ -374,6 +379,16 @@
   $('switch').onclick = () => {
     person = null; localStorage.removeItem('yogPerson');
     ['first', 'last', 'area'].forEach(id => $(id).value = ''); load();
+  };
+  $('changeToday').onclick = () => {
+    const s = lastStatus;
+    if (!s || s.loggedToday === null) return;
+    if (!confirm(t('confirmChange', { hours: s.loggedToday }))) return;
+    const old = s.loggedToday;
+    err('');
+    api('clear', { person: person })
+      .then(st => { render(st); $('hours').value = old; $('hours').focus(); })
+      .catch(onFail);
   };
   $('logBtn').onclick = () => {
     const h = $('hours').value;
